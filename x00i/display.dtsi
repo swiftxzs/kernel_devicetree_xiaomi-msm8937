@@ -1,0 +1,42 @@
+#include "panel/dsi-panel-ili9885-fhd-video.dtsi"
+
+&dsi_ili9885_fhd_vid {
+	qcom,panel-supply-entries = <&dsi_panel_pwr_supply>;
+};
+
+/*
+ * 3.18 X00I MTP base extended the IBB post-on delay to 20 ms; the shared
+ * 4.19 supply node defaults to 10 ms.  Keep the vendor panel timing.
+ */
+&dsi_panel_pwr_supply {
+	qcom,panel-supply-entry@3 {
+		qcom,supply-post-on-sleep = <20>;
+	};
+};
+
+&mdss_dsi0 {
+	qcom,dsi-pref-prim-pan = <&dsi_ili9885_fhd_vid>;
+
+	pinctrl-names = "mdss_default", "mdss_sleep";
+	pinctrl-0 = <&mdss_dsi_active &mdss_te_active>;
+	pinctrl-1 = <&mdss_dsi_suspend &mdss_te_suspend>;
+
+	qcom,platform-te-gpio = <&tlmm 24 0>;
+	qcom,platform-enable-gpio = <&tlmm 99 0>;
+	qcom,platform-reset-gpio = <&tlmm 60 0>;
+	qcom,platform-bklight-en-gpio = <&tlmm 98 0>;
+
+	/*
+	 * 3.18-only properties, intentionally not present here:
+	 *   qcom,platform-vsn-gpio = <&tlmm 45 0>;
+	 *   qcom,platform-vsp-gpio = <&tlmm 46 0>;
+	 * 4.19 techpack/display has no parser for them; GPIO45/46 are
+	 * driven by the MDSS pinctrl state above instead.
+	 */
+};
+
+#ifndef CONFIG_BACKLIGHT_QCOM_WLED
+&wled {
+	/delete-property/ qcom,en-ext-pfet-sc-pro;
+};
+#endif

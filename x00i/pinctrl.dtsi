@@ -1,0 +1,37 @@
+/*
+ * X00I TLMM deltas.  The 3.18 board added the panel VS/VSP enable pins
+ * (GPIO45/GPIO46) to the MDSS active/suspend states.  The 4.19 MDSS
+ * driver has no qcom,platform-vsn-gpio/qcom,platform-vsp-gpio parser,
+ * so keep them in the pinctrl state as a bring-up workaround.
+ */
+&mdss_dsi_active {
+	mux {
+		pins = "gpio60", "gpio45", "gpio46", "gpio98", "gpio99";
+	};
+
+	config {
+		pins = "gpio60", "gpio45", "gpio46", "gpio98", "gpio99";
+	};
+};
+
+&mdss_dsi_suspend {
+	mux {
+		pins = "gpio60", "gpio45", "gpio46", "gpio98", "gpio99";
+	};
+
+	config {
+		pins = "gpio60", "gpio45", "gpio46", "gpio98", "gpio99";
+	};
+};
+
+&sdc2_cmd_on {
+	config {
+		drive-strength = <10>;
+	};
+};
+
+&sdc2_data_on {
+	config {
+		drive-strength = <10>;
+	};
+};

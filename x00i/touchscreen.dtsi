@@ -1,0 +1,50 @@
+/*
+ * X00I uses the FocalTech FT5436 on BLSP1 QUP3 (i2c_3), address 0x38,
+ * reset GPIO64, IRQ GPIO65.  The in-tree 4.19 focaltech_touch driver
+ * matches "focaltech,fts_ts"; its chip table was extended with the
+ * FT5436 ID (0x5422) that the ASUS 3.18 driver used.
+ */
+&i2c_3 {
+	status = "okay";
+
+	focaltech@38 {
+		compatible = "focaltech,fts_ts";
+		reg = <0x38>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <65 0x2008>;
+
+		vdd-supply = <&pm8937_l10>;
+		vcc_i2c-supply = <&pm8937_l5>;
+
+		pinctrl-names = "pmx_ts_active", "pmx_ts_suspend",
+				"pmx_ts_release";
+		pinctrl-0 = <&ts_int_active &ts_reset_active>;
+		pinctrl-1 = <&ts_int_suspend &ts_reset_suspend>;
+		pinctrl-2 = <&ts_release>;
+
+		focaltech,reset-gpio = <&tlmm 64 0x0>;
+		focaltech,irq-gpio = <&tlmm 65 0x0>;
+		focaltech,display-coords = <0 0 720 1280>;
+		focaltech,max-touch-number = <10>;
+	};
+};
+
+/*
+ * Capacitive Back/Menu below the 720x1280 display.  The stock 3.18 kernel
+ * exposed these through qcom,gen-vkeys (ft5436 did not enable focaltech
+ * keys), so Android synthesises them from touches in the y=1280..1400 row.
+ * 4.19's focaltech_touch names its input device "fts_ts"; the label must
+ * match so Android finds /sys/board_properties/virtualkeys.fts_ts.
+ */
+&soc {
+	gen-vkeys {
+		compatible = "qcom,gen-vkeys";
+		label = "fts_ts";
+		qcom,disp-maxx = <720>;
+		qcom,disp-maxy = <1280>;
+		qcom,panel-maxx = <720>;
+		qcom,panel-maxy = <1400>;
+		qcom,key-codes = <158 139>;
+		qcom,y-offset = <0>;
+	};
+};

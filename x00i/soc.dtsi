@@ -1,0 +1,27 @@
+/*
+ * X00I memory map / USB deltas from the 3.18 ASUS tree.
+ *
+ * The 3.18 X00I moved other_ext_mem and qseecom down to 0x84a00000.
+ * Keep that layout so the Android firmware sees the same secure region.
+ */
+&other_ext_mem {
+	reg = <0x0 0x84a00000 0x0 0x1e00000>;
+};
+
+&qcom_seecom {
+	reg = <0x84a00000 0x1900000>;
+};
+
+&usb_otg {
+	qcom,hsusb-otg-phy-init-seq = <0x33 0x80 0x33 0x81
+					0x23 0x82 0x30 0x83 0xffffffff>;
+};
+
+&mdss_dsi0 {
+	qcom,regulator-ldo-mode;
+};
+
+/* microSD card detect: TLMM GPIO67, active-high as in the 3.18 X00I DTS */
+&sdhc_2 {
+	cd-gpios = <&tlmm 67 0x0>;
+};

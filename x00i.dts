@@ -1,0 +1,23 @@
+/*
+ * ASUS ZenFone 4 Max (X00I / ZC554KL), MSM8937 + PMI8950
+ *
+ * Minimal 4.19 board skeleton.  The Qualcomm base comes from
+ * kernel_devicetree_msm-4.19 (vendor-legacy), not from the 3.18 tree.
+ */
+
+/dts-v1/;
+
+#include "qcom/msm8937.dtsi"
+#include "qcom/msm8937-pmi8950-mtp.dtsi"
+
+/* Drop the stock MTP camera nodes; X00I camera comes later. */
+#include "common/fragments/delete-msm89x7-camera-sensor-mtp.dtsi"
+
+#include "x00i/x00i.dtsi"
+
+/ {
+	model = "ASUS ZenFone 4 Max (X00I)";
+	compatible = "asus,x00i", "qcom,msm8937-mtp", "qcom,msm8937", "qcom,mtp";
+	qcom,board-id = <8 0>;
+	qcom,pmic-id = <0x10019 0x010011 0x0 0x0>;
+};

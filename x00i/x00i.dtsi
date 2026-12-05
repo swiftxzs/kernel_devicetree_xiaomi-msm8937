@@ -1,0 +1,7 @@
+#include "soc.dtsi"
+#include "pinctrl.dtsi"
+#include "display.dtsi"
+#include "touchscreen.dtsi"
+#include "keys.dtsi"
+#include "battery.dtsi"
+#include "led.dtsi"

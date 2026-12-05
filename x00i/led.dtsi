@@ -1,0 +1,37 @@
+/*
+ * X00I notification LED: PMI8950 MPP2 driven by LPG/PWM.
+ * The qcom,pwm-use-blink / blink-onms / blink-offms properties are
+ * consumed by the ASUS leds-qpnp patch (Phase 3).
+ */
+&spmi_bus {
+	qcom,pmi8950@2 {
+		qcom,leds@a100 {
+			qcom,led_mpp_2 {
+				label = "mpp";
+				linux,name = "green";
+				linux,default-trigger = "none";
+				qcom,default-state = "off";
+				qcom,max-current = <40>;
+				qcom,current-setting = <5>;
+				qcom,id = <6>;
+
+				qcom,mode = "pwm";
+				qcom,pwm-channel = <0>;
+				pwms = <&pmi8950_pwm 0 0>;
+				pwm-names = "green";
+				qcom,source-sel = <8>;
+				qcom,pwm-us = <1000>;
+				qcom,mode-ctrl = <0x60>;
+				qcom,pwm-use-blink;
+				qcom,pwm-blink-onms = <200>;
+				qcom,pwm-blink-offms = <1800>;
+			};
+		};
+	};
+};
+
+&pmi8950_pwm {
+	status = "okay";
+	qcom,dtest-line = <1>;
+	qcom,dtest-output = <1>;
+};

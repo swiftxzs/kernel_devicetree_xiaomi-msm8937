@@ -1,0 +1,10 @@
+/*
+ * X00I has no camera shutter key.  Volume-up stays on TLMM GPIO91;
+ * volume-down and power come from the PM8937 PON block (pon_1/pon_2).
+ */
+&soc {
+	gpio_keys {
+		/delete-node/ camera_focus;
+		/delete-node/ camera_snapshot;
+	};
+};
