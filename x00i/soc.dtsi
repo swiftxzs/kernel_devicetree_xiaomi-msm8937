@@ -25,3 +25,29 @@
 &sdhc_2 {
 	cd-gpios = <&tlmm 67 0x0>;
 };
+
+/*
+ * 3.18 X00I pstore layout.
+ *
+ * arch/arm64/configs/X00I_defconfig sets CONFIG_CMDLINE="ramoops_memreserve=4M".
+ * The 3.18 fs/pstore/ram.c handler ignores the DTS ramoops node and reserves
+ * 4 MiB at 0xB0000000, split into 2 MiB console + 2 MiB pmsg (record and
+ * ftrace zones are zero).  The shared asus/common/ramoops.dtsi node at
+ * 0x9ff00000 is not used by that driver.
+ *
+ * Mirror the real 3.18 runtime layout here so the 4.19 pstore console zone
+ * lands at the same address and offset that the existing TWRP reads.
+ * record-size and ftrace-size stay zero; enabling them would move the pmsg
+ * zone and overrun the 4 MiB reservation.
+ */
+&reserved_memory {
+	ramoops@b0000000 {
+		compatible = "ramoops";
+		reg = <0x0 0xb0000000 0x0 0x00400000>;
+		record-size = <0>;
+		console-size = <0x200000>;
+		ftrace-size = <0>;
+		pmsg-size = <0x200000>;
+		ecc-size = <0>;
+	};
+};
