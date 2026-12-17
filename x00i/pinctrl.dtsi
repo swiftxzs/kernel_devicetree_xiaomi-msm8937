@@ -35,3 +35,22 @@
 		drive-strength = <10>;
 	};
 };
+
+/* Primary MI2S word-select remapped to GPIO50 on X00I */
+&pri_tlmm_ws_act {
+	mux {
+		pins = "gpio50";
+	};
+	config {
+		pins = "gpio50";
+	};
+};
+
+&pri_tlmm_ws_sus {
+	mux {
+		pins = "gpio50";
+	};
+	config {
+		pins = "gpio50";
+	};
+};

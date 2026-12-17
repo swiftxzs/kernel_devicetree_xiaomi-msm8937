@@ -5,3 +5,7 @@
 #include "keys.dtsi"
 #include "battery.dtsi"
 #include "led.dtsi"
+#include "fingerprint.dtsi"
+#include "audio.dtsi"
+#include "camera-pinctrl.dtsi"
+#include "camera.dtsi"

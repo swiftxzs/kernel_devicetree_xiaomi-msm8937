@@ -10,6 +10,8 @@
 
 &qcom_seecom {
 	reg = <0x84a00000 0x1900000>;
+	/delete-property/ qcom,commonlib64-loaded-by-uefi;
+	qcom,appsbl-qseecom-support;
 };
 
 &usb_otg {
@@ -49,5 +51,45 @@
 		ftrace-size = <0>;
 		pmsg-size = <0x200000>;
 		ecc-size = <0>;
+	};
+};
+
+/*
+ * X00I is non-A/B and stores /vendor as a squashfs image on by-name/cache.
+ * Override the base msm8937.dtsi A/B ext4 slotselect/avb fstab so Android 12
+ * first-stage init mounts /vendor cleanly.
+ */
+&firmware {
+	android {
+		/delete-node/ vbmeta;
+		fstab {
+			vendor {
+				dev = "/dev/block/platform/soc/7824900.sdhci/by-name/cache";
+				type = "squashfs";
+				mnt_flags = "ro";
+				fsmgr_flags = "wait";
+				status = "ok";
+			};
+		};
+	};
+};
+
+/*
+ * X00I modem requires 2.5 MiB (0x280000) rmtfs_sharedmem instead of the
+ * default 1.5 MiB (0x180000); without this, rmt_storage rejects the modem's
+ * 2621440-byte allocation and triggers a 1-second modem SSR crash loop.
+ * Also enable force-warm-reboot and PSCI LPM levels (as in Mi-Thorium).
+ */
+&soc {
+	qcom,rmtfs_sharedmem@00000000 {
+		reg = <0x00000000 0x00280000>;
+	};
+
+	qcom,lpm-levels {
+		qcom,use-psci;
+	};
+
+	restart@4ab000 {
+		qcom,force-warm-reboot;
 	};
 };

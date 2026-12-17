@@ -1,0 +1,57 @@
+/* Goodix GF5216 fingerprint sensor (IRQ GPIO1, reset GPIO2) */
+&tlmm {
+	goodix_reset_reset: goodix_reset_reset {
+		mux {
+			pins = "gpio2";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio2";
+			drive-strength = <2>;
+			bias-disable = <0>;
+			output-low;
+		};
+	};
+
+	goodix_reset_active: goodix_reset_active {
+		mux {
+			pins = "gpio2";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio2";
+			drive-strength = <2>;
+			bias-disable = <0>;
+			output-high;
+		};
+	};
+
+	goodix_irq_active: goodix_irq_active {
+		mux {
+			pins = "gpio1";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio1";
+			drive-strength = <2>;
+			bias-disable = <0>;
+			input-enable;
+		};
+	};
+};
+
+&soc {
+	goodix_fp {
+		compatible = "goodix,fingerprint-santoni";
+		interrupt-parent = <&tlmm>;
+		interrupts = <1 0x0>;
+		goodix,gpio_reset = <&tlmm 2 0>;
+		goodix,gpio_irq = <&tlmm 1 0>;
+		pinctrl-names = "goodixfp_reset_reset",
+				"goodixfp_reset_active",
+				"goodixfp_irq_active";
+		pinctrl-0 = <&goodix_reset_reset>;
+		pinctrl-1 = <&goodix_reset_active>;
+		pinctrl-2 = <&goodix_irq_active>;
+	};
+};

@@ -1,50 +1,58 @@
 /*
- * X00I uses the FocalTech FT5436 on BLSP1 QUP3 (i2c_3), address 0x38,
- * reset GPIO64, IRQ GPIO65.  The in-tree 4.19 focaltech_touch driver
- * matches "focaltech,fts_ts"; its chip table was extended with the
- * FT5436 ID (0x5422) that the ASUS 3.18 driver used.
+ * X00I Goodix GT9xx touchscreen on BLSP1 QUP3 (i2c_3), address 0x5d,
+ * reset GPIO64, IRQ GPIO65.
  */
 &i2c_3 {
 	status = "okay";
 
-	focaltech@38 {
-		compatible = "focaltech,fts_ts";
-		reg = <0x38>;
+	goodix_ts@5d {
+		compatible = "goodix,gt9xx-mi8937";
+		reg = <0x5d>;
 		interrupt-parent = <&tlmm>;
 		interrupts = <65 0x2008>;
-
-		vdd-supply = <&pm8937_l10>;
+		vdd_ana-supply = <&pm8937_l10>;
 		vcc_i2c-supply = <&pm8937_l5>;
-
-		pinctrl-names = "pmx_ts_active", "pmx_ts_suspend",
-				"pmx_ts_release";
-		pinctrl-0 = <&ts_int_active &ts_reset_active>;
-		pinctrl-1 = <&ts_int_suspend &ts_reset_suspend>;
-		pinctrl-2 = <&ts_release>;
-
-		focaltech,reset-gpio = <&tlmm 64 0x0>;
-		focaltech,irq-gpio = <&tlmm 65 0x0>;
-		focaltech,display-coords = <0 0 720 1280>;
-		focaltech,max-touch-number = <10>;
-	};
-};
-
-/*
- * Capacitive Back/Menu below the 720x1280 display.  The stock 3.18 kernel
- * exposed these through qcom,gen-vkeys (ft5436 did not enable focaltech
- * keys), so Android synthesises them from touches in the y=1280..1400 row.
- * 4.19's focaltech_touch names its input device "fts_ts"; the label must
- * match so Android finds /sys/board_properties/virtualkeys.fts_ts.
- */
-&soc {
-	gen-vkeys {
-		compatible = "qcom,gen-vkeys";
-		label = "fts_ts";
-		qcom,disp-maxx = <720>;
-		qcom,disp-maxy = <1280>;
-		qcom,panel-maxx = <720>;
-		qcom,panel-maxy = <1400>;
-		qcom,key-codes = <158 139>;
-		qcom,y-offset = <0>;
+		reset-gpios = <&tlmm 64 0x0>;
+		irq-gpios = <&tlmm 65 0x0>;
+		touchscreen-size-x = <720>;
+		touchscreen-size-y = <1280>;
+		touchscreen-key-map = <158>, <139>;
+		goodix,resume-in-workqueue = <1>;
+		goodix,cfg-group0 = [
+			42 D0 02 00 05 05 75 01 01 0F 24
+			0F 64 3C 03 05 00 00 00 02 00 00
+			00 16 19 1C 14 8C 0E 0E 24 00 31
+			0D 00 00 00 83 33 1D 00 41 00 00
+			00 00 00 08 0A 00 2B 1C 3C 94 D5
+			03 08 00 00 04 93 1E 00 82 23 00
+			74 29 00 69 2F 00 5F 37 00 5F 20
+			40 60 00 F0 40 30 55 50 27 00 00
+			00 00 00 00 00 00 00 00 00 00 00
+			00 00 00 00 00 00 00 14 19 00 00
+			50 50 02 04 06 08 0A 0C 0E 10 12
+			14 16 18 1A 1C 00 00 00 00 00 00
+			00 00 00 00 00 00 00 00 00 00 1D
+			1E 1F 20 21 22 24 26 28 29 2A 1C
+			18 16 14 13 12 10 0F 0C 0A 08 06
+			04 02 00 00 00 00 00 00 00 00 00
+			00 00 00 00 00 00 00 00 9C 01];
+		goodix,cfg-group2 = [
+			48 D0 02 00 05 05 75 01 01 0F 24
+			0F 64 3C 03 05 00 00 00 02 00 00
+			00 16 19 1C 14 8C 0E 0E 24 00 31
+			0D 00 00 00 83 33 1D 00 41 00 00
+			3C 0A 14 08 0A 00 2B 1C 3C 94 D5
+			03 08 00 00 04 93 1E 00 82 23 00
+			74 29 00 69 2F 00 5F 37 00 5F 20
+			40 60 00 F0 40 30 55 50 27 00 00
+			00 00 00 00 00 00 00 00 00 00 00
+			00 00 00 00 00 00 00 14 19 00 00
+			50 50 02 04 06 08 0A 0C 0E 10 12
+			14 16 18 1A 1C 00 00 00 00 00 00
+			00 00 00 00 00 00 00 00 00 00 1D
+			1E 1F 20 21 22 24 26 28 29 2A 1C
+			18 16 14 13 12 10 0F 0C 0A 08 06
+			04 02 00 00 00 00 00 00 00 00 00
+			00 00 00 00 00 00 00 00 3C 01];
 	};
 };

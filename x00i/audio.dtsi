@@ -1,0 +1,4 @@
+/* ASUS X00I audio delta from 3.18 X00I-audio.dtsi */
+&int_codec {
+	qcom,msm-mbhc-hphl-swh = <1>;
+};
