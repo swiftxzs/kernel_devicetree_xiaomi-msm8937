@@ -13,6 +13,18 @@
 		interrupts = <65 0x2008>;
 		vdd_ana-supply = <&pm8937_l10>;
 		vcc_i2c-supply = <&pm8937_l5>;
+		pinctrl-names = "gdix_ts_int_default", "gdix_ts_int_output_low",
+				"gdix_ts_int_output_high", "gdix_ts_int_input",
+				"gdix_ts_rst_default", "gdix_ts_rst_output_low",
+				"gdix_ts_rst_output_high", "gdix_ts_rst_input";
+		pinctrl-0 = <&ts_int_default>;
+		pinctrl-1 = <&ts_int_output_low>;
+		pinctrl-2 = <&ts_int_output_high>;
+		pinctrl-3 = <&ts_int_input>;
+		pinctrl-4 = <&ts_rst_default>;
+		pinctrl-5 = <&ts_rst_output_low>;
+		pinctrl-6 = <&ts_rst_output_high>;
+		pinctrl-7 = <&ts_rst_input>;
 		reset-gpios = <&tlmm 64 0x0>;
 		irq-gpios = <&tlmm 65 0x0>;
 		irq-flags = <1>;
