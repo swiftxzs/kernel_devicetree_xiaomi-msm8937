@@ -1,7 +1,6 @@
 /*
- * X00I notification LED: PMI8950 MPP2 driven by LPG/PWM.
- * The qcom,pwm-use-blink / blink-onms / blink-offms properties are
- * consumed by the ASUS leds-qpnp patch (Phase 3).
+ * X00I notification LED: PMI8950 MPP2 driven by LPG/PWM (qcom,pwm-lpg).
+ * Hardware LUT blink enabled via standard Qualcomm 4.19 leds-qpnp bindings.
  */
 &spmi_bus {
 	qcom,pmi8950@2 {
@@ -22,9 +21,14 @@
 				qcom,source-sel = <8>;
 				qcom,pwm-us = <1000>;
 				qcom,mode-ctrl = <0x60>;
-				qcom,pwm-use-blink;
-				qcom,pwm-blink-onms = <200>;
-				qcom,pwm-blink-offms = <1800>;
+				qcom,start-idx = <0>;
+				qcom,idx-len = <8>;
+				qcom,duty-pcts = [00 19 32 64 64 32 19 00];
+				qcom,lut-flags = <3>;
+				qcom,pause-lo = <1500>;
+				qcom,pause-hi = <300>;
+				qcom,ramp-step-ms = <60>;
+				qcom,use-blink;
 			};
 		};
 	};
