@@ -1,4 +1,20 @@
-/* ASUS X00I audio delta from 3.18 X00I-audio.dtsi */
+/*
+ * ASUS X00I audio configuration (MSM8937 internal codec, no WSA881x smart PA).
+ * Include common/audio.dtsi to drop unused WSA881x/tasha nodes from
+ * msm8937-audio.dtsi so msm8952-asoc-wcd registers cleanly without -517 defer.
+ */
+#include "../common/audio.dtsi"
+
 &int_codec {
 	qcom,msm-mbhc-hphl-swh = <1>;
+	qcom,audio-routing =
+		"RX_BIAS", "MCLK",
+		"SPK_RX_BIAS", "MCLK",
+		"INT_LDO_H", "MCLK",
+		"MIC BIAS External", "Handset Mic",
+		"MIC BIAS External2", "Headset Mic",
+		"MIC BIAS External", "Secondary Mic",
+		"AMIC1", "MIC BIAS External",
+		"AMIC2", "MIC BIAS External2",
+		"AMIC3", "MIC BIAS External";
 };

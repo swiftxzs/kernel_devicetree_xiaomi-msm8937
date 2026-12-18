@@ -4,6 +4,7 @@
  */
 &i2c_3 {
 	status = "okay";
+	clock-frequency = <400000>;
 
 	goodix_ts@5d {
 		compatible = "goodix,gt9xx-mi8937";
@@ -14,8 +15,12 @@
 		vcc_i2c-supply = <&pm8937_l5>;
 		reset-gpios = <&tlmm 64 0x0>;
 		irq-gpios = <&tlmm 65 0x0>;
+		irq-flags = <1>;
+		touchscreen-max-id = <10>;
 		touchscreen-size-x = <720>;
 		touchscreen-size-y = <1280>;
+		touchscreen-max-w = <1024>;
+		touchscreen-max-p = <1024>;
 		touchscreen-key-map = <158>, <139>;
 		goodix,resume-in-workqueue = <1>;
 		goodix,cfg-group0 = [
